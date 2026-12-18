@@ -37,6 +37,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="header.css">
     <style>
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
@@ -91,79 +92,39 @@
     </div>
 
     <!-- ================= 1. TOP STICKY NAVIGATION BAR ================= -->
-    <header class="sticky top-0 left-0 right-0 z-40 bg-cave-900/90 backdrop-blur-md border-b border-white/10">
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            
-            <!-- Brand Logo & Title -->
-            <a href="index.html" class="flex items-center space-x-3 group shrink-0">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-cave-950 border border-gold/40 flex items-center justify-center overflow-hidden group-hover:border-gold transition-colors">
-                    <img src="assets/images/Audio cave logo.jpg" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/100x100/121212/f8ce0a?text=AC';"
-                         alt="Audio Cave Logo" class="w-full h-full object-cover">
-                </div>
-                <div class="flex flex-col">
-                    <span class="text-lg sm:text-xl font-black tracking-wider uppercase text-white leading-none">
-                        AUDIO <span class="text-gold gold-text-glow">CAVE</span>
-                    </span>
-                    <span class="text-[10px] text-gold/90 font-mono tracking-widest uppercase mt-1">Beat Store &bull; Happy to Serve</span>
-                </div>
+    <header class="ac-header">
+        <div class="ac-header-inner">
+            <a href="index.html" class="ac-brand" aria-label="Audio Cave home">
+                <span class="ac-brand-mark"><img src="assets/images/Audio cave logo.jpg" alt="Audio Cave"></span>
+                <span class="ac-brand-copy">
+                    <span class="ac-brand-name">AUDIO <span>CAVE</span></span>
+                    <span class="ac-brand-subtitle">Beat Store</span>
+                </span>
             </a>
-
-            <!-- Desktop Navigation Links -->
-            <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
-                <!-- Navigation / Switcher Group inside beats.html <header> -->
-<div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
-    <a href="index.html"
-       class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-white/80 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition">
-        <svg class="w-3.5 h-3.5 text-[#f8ce0a]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-        </svg>
-        <span>Studio</span>
-    </a>
-
-    <!-- Switcher Pill Group -->
-    <div class="inline-flex items-center p-1 rounded-xl bg-white/5 border border-white/10">
-        <!-- Active page: Beats -->
-        <a href="beats.html" aria-current="page"
-           class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#f8ce0a] text-black transition">
-            Beats
-        </a>
-        <!-- Switch to Courses -->
-        <a href="courses.html"
-           class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-white/80 hover:text-white transition">
-            Courses
-        </a>
-    </div>
-</div>
-                <a href="#catalog" class="text-gray-300 hover:text-gold transition-colors">Beat Catalog</a>
-                <a href="#licensing" class="text-gray-300 hover:text-gold transition-colors">Licensing</a>
-                <a href="#custom-inquiry" class="text-gray-300 hover:text-gold transition-colors">Custom Beats</a>
+            <nav class="ac-desktop-nav" aria-label="Primary navigation">
+                <a href="index.html" class="ac-nav-link">Studio</a>
+                <a href="works.html" class="ac-nav-link">Works</a>
+                <a href="beats.html" class="ac-nav-link" aria-current="page">Beats</a>
+                <a href="courses.html" class="ac-nav-link">Courses</a>
             </nav>
-
-            <!-- Right Actions (Visible on both Mobile & Desktop) -->
-            <div class="flex items-center space-x-2.5 sm:space-x-3">
-                <a href="#custom-inquiry" class="bg-gradient-to-r from-gold to-yellow-500 text-cave-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl hover:brightness-110 transition-all shadow-lg shadow-gold/20 whitespace-nowrap">
-                    Get License
-                </a>
-                <!-- Mobile Menu Toggle -->
-                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:text-gold hover:border-gold/50 flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-bars text-lg"></i>
+            <div class="ac-header-actions">
+                <a href="#custom-inquiry" class="ac-header-cta">Get License</a>
+                <button id="ac-menu-button" class="ac-menu-button" type="button" aria-label="Open navigation" aria-controls="ac-mobile-menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
-
-        <!-- Mobile Dropdown Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cave-950/95 backdrop-blur-xl border-b border-white/10 px-6 py-5 space-y-3.5">
-            <a href="index.html" class="flex items-center space-x-2 text-gold font-semibold text-base py-1">
-                <i class="fa-solid fa-arrow-left text-sm"></i>
-                <span>Back to Main Studio</span>
-            </a>
-            <a href="#catalog" class="block text-gray-200 hover:text-gold text-base font-medium py-1 mobile-link">Beat Catalog</a>
-            <a href="#licensing" class="block text-gray-200 hover:text-gold text-base font-medium py-1 mobile-link">Licensing Tiers</a>
-            <a href="#custom-inquiry" class="block text-gray-200 hover:text-gold text-base font-medium py-1 mobile-link">Custom Beat Inquiry</a>
+        <div id="ac-mobile-menu" class="ac-mobile-menu">
+            <nav class="ac-mobile-menu-inner" aria-label="Mobile navigation">
+                <a href="index.html" class="ac-nav-link">Studio</a>
+                <a href="works.html" class="ac-nav-link">Works</a>
+                <a href="beats.html" class="ac-nav-link" aria-current="page">Beats</a>
+                <a href="courses.html" class="ac-nav-link">Courses</a>
+            </nav>
         </div>
     </header>
+
+    <script src="header.js"></script>
 
     <!-- ================= 2. COMPACT HIGH-IMPACT HERO SECTION ================= -->
     <section class="relative pt-12 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b border-white/10 overflow-hidden">
@@ -620,16 +581,6 @@
         const playerDuration = document.getElementById("player-duration");
         const playerProgressFill = document.getElementById("player-progress-fill");
         const volumeIcon = document.getElementById("volume-icon");
-
-        // Mobile Navigation Toggle
-        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-        mobileMenuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-        });
-        document.querySelectorAll(".mobile-link").forEach(link => {
-            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
-        });
 
         // Render Beat Rows
         function renderBeats() {

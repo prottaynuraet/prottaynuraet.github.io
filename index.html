@@ -19,6 +19,7 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="header.css">
   <style>
 
     @keyframes logoMarquee {
@@ -119,39 +120,40 @@
     <span id="toast-message" class="font-medium">Action completed successfully!</span>
   </div>
 
-  <!-- Header: studio logo and desktop/mobile navigation. -->
-  <header class="fixed top-0 left-0 right-0 z-40 bg-cave-950/85 backdrop-blur-md border-b border-cave-800 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center space-x-3 group">
-        <div class="w-11 h-11 rounded-xl bg-cave-900 border border-gold/40 flex items-center justify-center overflow-hidden group-hover:border-gold transition-colors shadow-lg shadow-gold/10">
-          <img src="assets/images/Audio cave logo.jpg" alt="Logo" class="w-full h-full object-cover">
-        </div>
-        <div class="flex flex-col">
-          <span class="text-xl font-black tracking-wider uppercase text-white flex items-center">AUDIO <span class="text-gold ml-1.5 gold-text-glow">CAVE</span></span>
-          <span class="text-[9px] text-gray-400 font-mono tracking-widest uppercase">Pro Recording Studio</span>
-        </div>
+  <!-- Header: shared navigation for every page. -->
+  <header class="ac-header ac-header--fixed">
+    <div class="ac-header-inner">
+      <a href="index.html" class="ac-brand" aria-label="Audio Cave home">
+        <span class="ac-brand-mark"><img src="assets/images/Audio cave logo.jpg" alt="Audio Cave"></span>
+        <span class="ac-brand-copy">
+          <span class="ac-brand-name">AUDIO <span>CAVE</span></span>
+          <span class="ac-brand-subtitle">Pro Recording Studio</span>
+        </span>
       </a>
-      
-      <nav class="hidden xl:flex items-center space-x-4 font-medium text-sm">
-        <a href="#about" class="text-gray-300 hover:text-gold transition-colors">About</a>
-        <a href="#works" class="text-gray-300 hover:text-gold transition-colors">Works & Portfolio</a>
-        <a href="#gallery" class="text-gray-300 hover:text-gold transition-colors">Studio Gallery</a>
-        <a href="#services" class="text-gray-300 hover:text-gold transition-colors">Services & Gear</a>
-        <a href="beats.html" class="text-gray-200 hover:text-gold transition-colors border border-gold/50 hover:border-gold font-semibold px-3 py-2 rounded-xl">Beat Store</a>
-        <a href="courses.html" class="bg-gradient-to-r from-gold to-yellow-500 text-cave-950 font-bold px-3 py-2 rounded-xl hover:brightness-110 transition-all">Explore Courses</a>
+      <nav class="ac-desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="ac-nav-link" aria-current="page">Studio</a>
+        <a href="works.html" class="ac-nav-link">Works</a>
+        <a href="beats.html" class="ac-nav-link">Beats</a>
+        <a href="courses.html" class="ac-nav-link">Courses</a>
       </nav>
-      <button id="menu-btn" class="xl:hidden text-gray-300 hover:text-gold text-2xl focus:outline-none p-2"><i class="fa-solid fa-bars"></i></button>
+      <div class="ac-header-actions">
+        <a href="#booking" class="ac-header-cta">Book Session</a>
+        <button id="ac-menu-button" class="ac-menu-button" type="button" aria-label="Open navigation" aria-controls="ac-mobile-menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </div>
-    <div id="mobile-menu" class="hidden xl:hidden bg-cave-900 border-b border-cave-800 px-6 py-6 space-y-4 shadow-2xl">
-      <a href="#about" class="block text-gray-300 hover:text-gold text-lg font-medium">About</a>
-      <a href="#works" class="block text-gray-300 hover:text-gold text-lg font-medium">Works & Portfolio</a>
-      <a href="#gallery" class="block text-gray-300 hover:text-gold text-lg font-medium">Studio Gallery</a>
-      <a href="#services" class="block text-gray-300 hover:text-gold text-lg font-medium">Services & Gear</a>
-      <a href="beats.html" class="block text-gray-300 hover:text-gold text-lg font-medium">Beat Store</a>
-      <a href="courses.html" class="block text-center bg-gradient-to-r from-gold to-yellow-500 text-cave-950 font-bold py-3 rounded-xl hover:brightness-110 transition-all">Explore Courses</a>
-      <a href="#booking" class="block text-center bg-gold text-cave-950 font-bold py-3 rounded-xl">Book Session</a>
+    <div id="ac-mobile-menu" class="ac-mobile-menu">
+      <nav class="ac-mobile-menu-inner" aria-label="Mobile navigation">
+        <a href="index.html" class="ac-nav-link" aria-current="page">Studio</a>
+        <a href="works.html" class="ac-nav-link">Works</a>
+        <a href="beats.html" class="ac-nav-link">Beats</a>
+        <a href="courses.html" class="ac-nav-link">Courses</a>
+      </nav>
     </div>
   </header>
+
+  <script src="header.js"></script>
 
   <!-- Hero: main studio message, background, booking links, and social links. -->
   <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
@@ -600,12 +602,6 @@
 
   <!-- Page behavior: navigation, effects, media playback, carousels, and forms. -->
   <script>
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    // Toggle the collapsed navigation on small screens.
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-
     // Follow the pointer with the subtle background glow.
     const cursorGlow = document.getElementById('cursor-glow');
     window.addEventListener('mousemove', (e) => {
